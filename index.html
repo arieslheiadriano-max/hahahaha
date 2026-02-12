@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Bebu</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<canvas id="stars"></canvas>
+
+<div class="hearts-container"></div>
+
+<div class="container">
+    <h1>Can you be my Valentine? </h1>
+
+    <div class="buttons">
+        <button id="yesBtn">Yes!</button>
+        <button id="noBtn">No</button>
+    </div>
+
+    <p id="message"></p>
+</div>
+
+<script>
+/* ================= STARS ================= */
+const canvas = document.getElementById("stars");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let stars = [];
+
+for (let i = 0; i < 150; i++) {
+    stars.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        radius: Math.random() * 2,
+        alpha: Math.random()
+    });
+}
+
+function drawStars() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    stars.forEach(star => {
+        ctx.beginPath();
+        ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(255,255,255," + star.alpha + ")";
+        ctx.fill();
+        star.alpha += (Math.random() - 0.5) * 0.05;
+        if (star.alpha <= 0) star.alpha = 0.1;
+        if (star.alpha >= 1) star.alpha = 1;
+    });
+    requestAnimationFrame(drawStars);
+}
+drawStars();
+
+/* ================= FLOATING HEARTS ================= */
+const heartsContainer = document.querySelector(".hearts-container");
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 15 + "px";
+    heart.style.animationDuration = Math.random() * 5 + 5 + "s";
+    heartsContainer.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 10000);
+}
+
+setInterval(createHeart, 500);
+
+/* ================= BUTTONS ================= */
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const message = document.getElementById("message");
+
+yesBtn.addEventListener("click", () => {
+    message.innerHTML = "aba dapat lang HAHAHAHAHHAH joke. thank you for letting me be your valentine! I love you bebu!!";
+    explodeHearts();
+});
+
+noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+    const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+    noBtn.style.position = "absolute";
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+
+/* ================= HEART EXPLOSION ================= */
+function explodeHearts() {
+    for (let i = 0; i < 50; i++) {
+        const heart = document.createElement("div");
+        heart.classList.add("explode");
+        heart.innerHTML = "💘";
+        heart.style.left = "50%";
+        heart.style.top = "50%";
+        heart.style.setProperty("--x", (Math.random() - 0.5) * 800 + "px");
+        heart.style.setProperty("--y", (Math.random() - 0.5) * 600 + "px");
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 2000);
+    }
+}
+</script>
+
+</body>
+</html>
